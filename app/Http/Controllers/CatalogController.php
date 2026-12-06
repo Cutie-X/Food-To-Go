@@ -43,9 +43,7 @@ class CatalogController extends Controller
                 'name' => $vendor->name,
                 'location' => $vendor->location,
                 'description' => $vendor->description,
-                'image_url' => $vendor->image
-                    ? Storage::disk('public')->url($vendor->image)
-                    : null,
+                'image_url' => $this->imageUrl($vendor->image, 'images/vendor-placeholder.svg'),
                 'reviews_avg_rating' => $vendor->reviews_avg_rating,
                 'reviews_count' => $vendor->reviews_count,
                 'available_food_items_count' => $vendor->available_food_items_count,
@@ -81,9 +79,7 @@ class CatalogController extends Controller
                 'name' => $vendor->name,
                 'location' => $vendor->location,
                 'description' => $vendor->description,
-                'image_url' => $vendor->image
-                    ? Storage::disk('public')->url($vendor->image)
-                    : null,
+                'image_url' => $this->imageUrl($vendor->image, 'images/vendor-placeholder.svg'),
                 'reviews_avg_rating' => $vendor->reviews_avg_rating,
                 'reviews_count' => $vendor->reviews_count,
                 'food_items' => $vendor->foodItems->map(fn (FoodItem $foodItem): array => [
@@ -92,9 +88,7 @@ class CatalogController extends Controller
                     'category' => $foodItem->category,
                     'price' => $foodItem->price,
                     'description' => $foodItem->description,
-                    'image_url' => $foodItem->image
-                        ? Storage::disk('public')->url($foodItem->image)
-                        : null,
+                    'image_url' => $this->imageUrl($foodItem->image, 'images/food-placeholder.svg'),
                 ]),
                 'reviews' => $vendor->reviews->map(fn (Review $review): array => [
                     'id' => $review->id,
@@ -168,9 +162,7 @@ class CatalogController extends Controller
                 'category' => $foodItem->category,
                 'price' => $foodItem->price,
                 'description' => $foodItem->description,
-                'image_url' => $foodItem->image
-                    ? Storage::disk('public')->url($foodItem->image)
-                    : null,
+                'image_url' => $this->imageUrl($foodItem->image, 'images/food-placeholder.svg'),
                 'vendor' => [
                     'id' => $foodItem->vendor->id,
                     'name' => $foodItem->vendor->name,
@@ -231,9 +223,7 @@ class CatalogController extends Controller
                 'category' => $foodItem->category,
                 'price' => $foodItem->price,
                 'description' => $foodItem->description,
-                'image_url' => $foodItem->image
-                    ? Storage::disk('public')->url($foodItem->image)
-                    : null,
+                'image_url' => $this->imageUrl($foodItem->image, 'images/food-placeholder.svg'),
                 'reviews_avg_rating' => $foodItem->reviews_avg_rating,
                 'reviews_count' => $foodItem->reviews_count,
                 'vendor' => [
@@ -269,5 +259,28 @@ class CatalogController extends Controller
                     && (int) $user->vendor?->id === $vendor->id
                 )
             );
+    }
+
+    private function imageUrl(?string $imagePath, string $fallbackPath): string
+    {
+        if ($imagePath === null || $imagePath === '') {
+            return asset($fallbackPath);
+        }
+
+        $imagePath = str_replace('\\', '/', ltrim($imagePath, '/'));
+
+        if (in_array('..', explode('/', $imagePath), true)) {
+            return asset($fallbackPath);
+        }
+
+        if (is_file(public_path('media/'.$imagePath))) {
+            return asset('media/'.$imagePath);
+        }
+
+        if (Storage::disk('public')->exists($imagePath)) {
+            return Storage::disk('public')->url($imagePath);
+        }
+
+        return asset($fallbackPath);
     }
 }

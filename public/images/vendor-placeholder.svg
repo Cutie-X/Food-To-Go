@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Vendor image unavailable">
+  <rect width="640" height="400" fill="#edf1ed"/>
+  <path d="M175 185h290v155H175z" fill="#fff" stroke="#c7d2c7" stroke-width="12"/>
+  <path d="M155 185l35-75h260l35 75" fill="#d9e3d8" stroke="#9aaa9a" stroke-linejoin="round" stroke-width="12"/>
+  <path d="M155 185c0 25 36 38 60 14 24 24 60 11 60-14 0 25 36 38 60 14 24 24 60 11 60-14 0 25 36 38 60 14 24 24 60 11 60-14" fill="#e3c18d" stroke="#9aaa9a" stroke-width="8"/>
+  <path d="M280 250h80v90h-80z" fill="#edf1ed" stroke="#c7d2c7" stroke-width="8"/>
+  <path d="M215 245h38v38h-38z" fill="#d9e3d8"/>
+</svg>

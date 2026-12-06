@@ -7,7 +7,6 @@ import {
     Star,
     Store,
     Upload,
-    Utensils,
     X,
 } from 'lucide-react';
 import type { ChangeEvent, DragEvent, FormEvent, KeyboardEvent } from 'react';
@@ -18,6 +17,7 @@ import {
     vendors as browseVendors,
 } from '@/actions/App/Http/Controllers/CatalogController';
 import { store as createFoodItem } from '@/actions/App/Http/Controllers/FoodItemController';
+import CatalogImage from '@/components/catalog-image';
 import CreateReviewForm from '@/components/create-review-form';
 import ReviewCard from '@/components/review-card';
 import type { ReviewCardData } from '@/components/review-card';
@@ -433,17 +433,12 @@ export default function VendorPage({
                             </span>
                         </div>
                     </div>
-                    {vendor.image_url ? (
-                        <img
-                            src={vendor.image_url}
-                            alt={`${vendor.name} stall`}
-                            className="h-56 w-full object-cover md:h-full"
-                        />
-                    ) : (
-                        <div className="flex min-h-48 items-center justify-center bg-muted">
-                            <Store className="size-14 text-muted-foreground/60" />
-                        </div>
-                    )}
+                    <CatalogImage
+                        src={vendor.image_url}
+                        fallbackSrc="/images/vendor-placeholder.svg"
+                        alt={`${vendor.name} stall`}
+                        className="h-56 w-full object-cover md:h-full"
+                    />
                 </section>
 
                 <section className="grid gap-5">
@@ -468,18 +463,13 @@ export default function VendorPage({
                                     href={foodDetails.url(item.id)}
                                     className="group overflow-hidden rounded-xl border bg-card transition-shadow hover:shadow-md"
                                 >
-                                    {item.image_url ? (
-                                        <img
-                                            src={item.image_url}
-                                            alt={item.name}
-                                            loading="lazy"
-                                            className="h-40 w-full object-cover"
-                                        />
-                                    ) : (
-                                        <div className="flex h-40 items-center justify-center bg-muted">
-                                            <Utensils className="size-9 text-muted-foreground/60" />
-                                        </div>
-                                    )}
+                                    <CatalogImage
+                                        src={item.image_url}
+                                        fallbackSrc="/images/food-placeholder.svg"
+                                        alt={item.name}
+                                        loading="lazy"
+                                        className="h-40 w-full object-cover"
+                                    />
                                     <div className="grid gap-2 p-4">
                                         <div className="flex items-start justify-between gap-3">
                                             <h3 className="font-semibold group-hover:text-primary">

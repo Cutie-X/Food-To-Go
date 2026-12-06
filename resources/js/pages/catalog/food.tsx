@@ -8,6 +8,7 @@ import {
     foodItem as foodDetails,
     vendors as browseVendors,
 } from '@/actions/App/Http/Controllers/CatalogController';
+import CatalogImage from '@/components/catalog-image';
 import Pagination from '@/components/pagination';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -203,18 +204,13 @@ export default function FoodDirectory({
                                     href={foodDetails.url(item.id)}
                                     className="group block"
                                 >
-                                    {item.image_url ? (
-                                        <img
-                                            src={item.image_url}
-                                            alt={item.name}
-                                            loading="lazy"
-                                            className="h-40 w-full object-cover"
-                                        />
-                                    ) : (
-                                        <div className="flex h-40 items-center justify-center bg-muted">
-                                            <Utensils className="size-10 text-muted-foreground/60" />
-                                        </div>
-                                    )}
+                                    <CatalogImage
+                                        src={item.image_url}
+                                        fallbackSrc="/images/food-placeholder.svg"
+                                        alt={item.name}
+                                        loading="lazy"
+                                        className="h-40 w-full object-cover"
+                                    />
                                     <div className="grid gap-2 p-4">
                                         <div className="flex items-start justify-between gap-2">
                                             <h3 className="font-semibold group-hover:text-primary">

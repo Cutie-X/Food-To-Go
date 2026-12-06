@@ -7,6 +7,7 @@ import {
     vendors as browseVendors,
     vendor as vendorDetails,
 } from '@/actions/App/Http/Controllers/CatalogController';
+import CatalogImage from '@/components/catalog-image';
 import Pagination from '@/components/pagination';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -117,18 +118,13 @@ export default function VendorsPage({ vendors, filters }: Props) {
                                     href={vendorDetails.url(vendor.id)}
                                     className="group block"
                                 >
-                                    {vendor.image_url ? (
-                                        <img
-                                            src={vendor.image_url}
-                                            alt={`${vendor.name} stall`}
-                                            loading="lazy"
-                                            className="h-44 w-full object-cover"
-                                        />
-                                    ) : (
-                                        <div className="flex h-44 items-center justify-center bg-muted">
-                                            <Store className="size-12 text-muted-foreground/60" />
-                                        </div>
-                                    )}
+                                    <CatalogImage
+                                        src={vendor.image_url}
+                                        fallbackSrc="/images/vendor-placeholder.svg"
+                                        alt={`${vendor.name} stall`}
+                                        loading="lazy"
+                                        className="h-44 w-full object-cover"
+                                    />
                                     <div className="grid gap-3 p-5">
                                         <div className="flex items-start justify-between gap-3">
                                             <h3 className="text-lg font-semibold group-hover:text-primary">

@@ -167,6 +167,46 @@ class CatalogTest extends TestCase
                 ->where('foodItem.reviews.0.user.name', $customer->name));
     }
 
+    public function test_catalog_images_use_public_copies_and_safe_fallbacks(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+        $customer = User::factory()->create();
+        $customer->assignRole('Customer');
+
+        $vendor = $this->vendor('Campus Cafe');
+        $vendor->update([
+            'image' => 'vendors/5KoJhmgedVrb99WdCoLabbjEyi5wOYMbyuxSLJX5.jpg',
+        ]);
+        $foodItem = $this->foodItem($vendor, 'Pancit', 85, true);
+        $foodItem->update([
+            'image' => 'food-items/8ZbrxEOxqqCperc21pkv8CsPeD5cFKe0YV5lW8Cp.webp',
+        ]);
+        $missingFood = $this->foodItem($vendor, 'Missing Meal', 70, true);
+        $missingFood->update(['image' => 'food-items/missing.jpg']);
+        $missingVendor = $this->vendor('No Photo Stall');
+        $missingVendor->update(['image' => 'vendors/missing.jpg']);
+
+        $this->actingAs($customer)
+            ->get(route('catalog.food.index'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('foodItems.data.0.image_url', asset('images/food-placeholder.svg'))
+                ->where('foodItems.data.1.image_url', asset('media/food-items/8ZbrxEOxqqCperc21pkv8CsPeD5cFKe0YV5lW8Cp.webp')));
+
+        $this->get(route('catalog.food.show', $foodItem))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('foodItem.image_url', asset('media/food-items/8ZbrxEOxqqCperc21pkv8CsPeD5cFKe0YV5lW8Cp.webp')));
+
+        $this->get(route('catalog.vendors.index'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('vendors.data.0.image_url', asset('media/vendors/5KoJhmgedVrb99WdCoLabbjEyi5wOYMbyuxSLJX5.jpg'))
+                ->where('vendors.data.1.image_url', asset('images/vendor-placeholder.svg')));
+
+        $this->get(route('catalog.vendors.show', $vendor))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('vendor.image_url', asset('media/vendors/5KoJhmgedVrb99WdCoLabbjEyi5wOYMbyuxSLJX5.jpg'))
+                ->where('vendor.food_items.1.image_url', asset('media/food-items/8ZbrxEOxqqCperc21pkv8CsPeD5cFKe0YV5lW8Cp.webp')));
+    }
+
     public function test_food_directory_filters_by_search_category_vendor_and_price(): void
     {
         $this->seed(RolePermissionSeeder::class);

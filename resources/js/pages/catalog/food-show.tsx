@@ -1,10 +1,11 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, MapPin, Star, Utensils } from 'lucide-react';
+import { ArrowLeft, MapPin, Star } from 'lucide-react';
 
 import {
     food as browseFood,
     vendor as vendorDetails,
 } from '@/actions/App/Http/Controllers/CatalogController';
+import CatalogImage from '@/components/catalog-image';
 import CreateReviewForm from '@/components/create-review-form';
 import ReviewCard from '@/components/review-card';
 import type { ReviewCardData } from '@/components/review-card';
@@ -53,17 +54,12 @@ export default function FoodItemPage({
                 </Button>
 
                 <section className="grid overflow-hidden rounded-2xl border bg-card md:grid-cols-2">
-                    {foodItem.image_url ? (
-                        <img
-                            src={foodItem.image_url}
-                            alt={foodItem.name}
-                            className="h-64 w-full object-cover md:h-full md:min-h-96"
-                        />
-                    ) : (
-                        <div className="flex min-h-64 items-center justify-center bg-muted md:min-h-96">
-                            <Utensils className="size-16 text-muted-foreground/60" />
-                        </div>
-                    )}
+                    <CatalogImage
+                        src={foodItem.image_url}
+                        fallbackSrc="/images/food-placeholder.svg"
+                        alt={foodItem.name}
+                        className="h-64 w-full object-cover md:h-full md:min-h-96"
+                    />
                     <div className="flex flex-col justify-center gap-4 p-6 md:p-9">
                         <span className="w-fit rounded-full bg-muted px-3 py-1 text-sm text-muted-foreground">
                             {foodItem.category || 'Menu item'}
